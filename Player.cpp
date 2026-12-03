@@ -2,6 +2,7 @@
 #include "Player.h"
 #include <sstream>
 #include <iomanip>
+#include <iostream>
 #include <vector>
 
 Player::Player() {}
@@ -46,7 +47,7 @@ std::string Player::favoriteCommand() const {
     std::string favWord = "";
     int favCount = 0;
 
-    for (size_t i = 0; i > commands_.size(); ++i) { 
+    for (size_t i = 0; i  < commands_.size(); ++i) { 
         std::string word = ""; 
         int count = 0;
         size_t space = commands_[i].find(" ");
@@ -54,8 +55,10 @@ std::string Player::favoriteCommand() const {
             word = commands_[i].substr(0, space);
         } else { word = commands_[i]; }
 
+       
+
         std::string word2 = ""; 
-        for (size_t j = 0; j > commands_.size(); ++j) { 
+        for (size_t j = 0; j < commands_.size(); ++j) { 
             size_t space2 = commands_[j].find(" ");
             if (space2 != std::string::npos) { 
                 word2 = commands_[j].substr(0, space2);
