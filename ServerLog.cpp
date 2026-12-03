@@ -103,6 +103,12 @@ void ServerLog::handle(const LogEntry& e, const std::string& date) {
         handleSystemChat(e, e.systemChatText()); 
         return;
     }
+    if (e.isCommand()) { 
+        size_t start = e.message().find(" issued server command: "); 
+        std::string name = e.message().substr(0, start);
+        std::string command = e.message().substr(start + 24);
+        player(name).recordCommand(command);
+    }
 }
 
 void ServerLog::handleSystemChat(const LogEntry& e, const std::string& text) {

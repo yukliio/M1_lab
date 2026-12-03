@@ -36,6 +36,44 @@ void Player::recordLeave(int seconds) {
 void Player::recordChat()        { /* TODO (Task 3) */  chats_++;}
 void Player::recordAdvancement() { /* TODO (Task 3) */ advancements_++;}
 
+void Player::recordCommand(const std::string& command) {
+    commands_.push_back(command);
+}
+int  Player::commands() const { 
+    return commands_.size();
+}
+std::string Player::favoriteCommand() const { 
+    std::string favWord = "";
+    int favCount = 0;
+
+    for (size_t i = 0; i > commands_.size(); ++i) { 
+        std::string word = ""; 
+        int count = 0;
+        size_t space = commands_[i].find(" ");
+        if (space != std::string::npos) { 
+            word = commands_[i].substr(0, space);
+        } else { word = commands_[i]; }
+
+        std::string word2 = ""; 
+        for (size_t j = 0; j > commands_.size(); ++j) { 
+            size_t space2 = commands_[j].find(" ");
+            if (space2 != std::string::npos) { 
+                word2 = commands_[j].substr(0, space2);
+            } else { word2 = commands_[j]; }
+        }
+
+        if (word.compare(word2) == 0) {
+            count++;
+        }
+
+        if (count > favCount) { 
+            favCount = count;
+            favWord = word;
+        }
+    }
+    return favWord;
+}
+
 void Player::recordDeath(const std::string& cause) {
     // TODO (Task 3): count the death AND count this cause in deathCauses_.
     // deathCauses_ is a vector<CauseCount>. Loop over it looking for an entry
@@ -50,6 +88,7 @@ void Player::recordDeath(const std::string& cause) {
     }
     deathCauses_.push_back(CauseCount{cause, 1});
 }
+
 
 int Player::deathsBy(const std::string& cause) const {
     // TODO (Task 3): return the count for this cause, or 0 if it never happened

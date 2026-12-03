@@ -20,7 +20,7 @@ class Player {
     int  sessionStart_ = 0;      // seconds since midnight when this session began
 
     std::vector<CauseCount> deathCauses_;   // one entry per distinct cause
-
+    std::vector<std::string> commands_;
     bool hasPos_ = false;
     double x_ = 0, y_ = 0, z_ = 0;
     std::string dimension_;
@@ -33,6 +33,11 @@ public:
     explicit Player(const std::string& name);
 
     const std::string& name() const { return name_; }
+
+    //----- extentions-----
+    void recordCommand(const std::string& command);
+    int  commands() const;
+    std::string favoriteCommand() const;
 
     // ---- events (called by ServerLog as it reads the log) ----
     void recordJoin(int seconds);
